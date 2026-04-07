@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./Backend
+    container_name: backend
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    expose:
+      - "8000"
+    volumes:
+      - ./Backend:/app
+    restart: unless-stopped
+
+  frontend:
+    build: ./FrontEnd
+    container_name: frontend
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    ports:
+      - "80:80"
+    volumes:
+      - /app/node_modules
+    depends_on:
+      - backend
+    restart: unless-stopped
